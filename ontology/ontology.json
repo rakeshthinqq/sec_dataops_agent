@@ -1,0 +1,74 @@
+{
+    "entities": {
+      "User": {
+        "fields": {
+          "user_id": "string",
+          "email": "string",
+          "signup_date": "timestamp"
+        },
+        "relations": [
+            {
+                "name": "owned_devices",
+                "entity": "Device",
+                "type": "one_to_many"
+            }
+        ]
+      },
+      "Device": {
+        "fields": {
+          "device_id": "string",
+          "user_id": "string",
+          "model": "string"
+        },
+        "relations": [
+            {
+                "name": "owner",
+                "entity": "User",
+                "type": "many_to_one"
+            }
+        ]
+      },
+      "vulnerability_definition": {
+        "fields": {
+          "cve_id   ": "string",
+          "name": "string",
+          "description": "string",
+          "due_date": "timestamp",
+          "cvss_2_score": "float",
+          "cvss_3_score": "float",
+          "cvss_4_score": "float",
+          "cvss_2_vector": "string",
+          "cvss_3_vector": "string",
+          "cvss_4_vector": "string",
+          "published_date": "timestamp"
+        },
+        "relations": [
+            {
+                "name": "vulnerabilities",
+                "entity": "Vulnerability",
+                "type": "one_to_many"
+            }
+        ]
+      },
+      "vulnerability": {
+        "fields": {
+          "vulnerability_id": "string",
+          "cve_id": "string",
+          "device_id": "string",
+          "user_id": "string"
+        },
+        "relations": [
+            {
+                "name": "vulnerability_definition",
+                "entity": "VulnerabilityDefinition",
+                "type": "many_to_one"
+            },
+            {
+                "name": "owner",
+                "entity": "User",
+                "type": "many_to_one"
+            }
+        ]
+      }
+    }
+  }
